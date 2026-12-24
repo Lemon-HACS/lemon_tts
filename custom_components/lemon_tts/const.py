@@ -2,17 +2,10 @@
 
 DOMAIN = "lemon_tts"
 
-CONF_API_URL = "api_url"
-CONF_API_KEY = "api_key"
+API_URL = "https://ml.rabbitprotocol.com"
+AUTH_URL = "https://auth.lemondouble.com"
+CLIENT_ID = "74c590c6-6db6-4352-9f19-612094f2f205"
+
 CONF_ENABLE_ENTITY = "enable_entity"
 CONF_ENABLE_STATE = "enable_state"
-
 DEFAULT_ENABLE_STATE = "on"
-
-SUPPORTED_LANGUAGES = ["ko", "en", "ja", "zh"]
-DEFAULT_LANGUAGE = "ko"
-
-TTS_OPTIONS = [
-    "speed",
-    "translation_prompt",
-]

@@ -1,41 +1,29 @@
 {
   "config": {
     "step": {
-      "user": {
-        "title": "Lemon TTS Connection",
-        "description": "Enter your Lemon TTS server URL and API key. Speaker list will be fetched automatically and a TTS entity will be created for each speaker.",
-        "data": {
-          "api_url": "Server URL",
-          "api_key": "API Key",
-          "enable_entity": "TTS Enable Entity",
-          "enable_state": "TTS Active State"
-        },
-        "data_description": {
-          "api_url": "Base URL of the Lemon TTS API server (e.g. https://your-server.example.com)",
-          "api_key": "API key used for Bearer authentication",
-          "enable_entity": "Entity ID to control TTS ON/OFF. Leave empty to always play. (e.g. input_boolean.tts_enabled)",
-          "enable_state": "TTS plays when the entity state matches this value. (default: on)"
-        }
-      },
-      "reconfigure": {
-        "title": "Reconfigure Lemon TTS",
-        "description": "Update server URL, API key, or TTS enable settings.",
-        "data": {
-          "api_url": "Server URL",
-          "api_key": "API Key",
-          "enable_entity": "TTS Enable Entity",
-          "enable_state": "TTS Active State"
-        },
-        "data_description": {
-          "api_url": "Base URL of the Lemon TTS API server (e.g. https://your-server.example.com)",
-          "api_key": "API key used for Bearer authentication",
-          "enable_entity": "Entity ID to control TTS ON/OFF. Leave empty to always play. (e.g. input_boolean.tts_enabled)",
-          "enable_state": "TTS plays when the entity state matches this value. (default: on)"
-        }
+      "reauth_confirm": {
+        "title": "다시 로그인해 주세요",
+        "description": "Lemon 계정 연결이 끊어졌습니다. 확인을 누르면 로그인 링크와 코드가 나옵니다."
       }
     },
-    "error": {
-      "cannot_connect": "Cannot connect to server. Check the URL and API key."
+    "abort": {
+      "reauth_successful": "다시 로그인했습니다."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "TTS 켜기/끄기",
+        "description": "지정한 엔티티의 상태에 따라 모든 Lemon TTS 음성을 한 번에 켜고 끕니다.",
+        "data": {
+          "enable_entity": "기준 엔티티",
+          "enable_state": "켜짐으로 볼 상태"
+        },
+        "data_description": {
+          "enable_entity": "비워 두면 항상 재생합니다. (예: input_boolean.tts_enabled)",
+          "enable_state": "엔티티가 이 상태일 때만 재생하고, 아니면 무음을 냅니다."
+        }
+      }
     }
   }
 }
