@@ -1,41 +1,29 @@
 {
   "config": {
     "step": {
-      "user": {
-        "title": "Lemon TTS 연결 설정",
-        "description": "Lemon TTS 서버의 주소와 API 키를 입력하세요. 화자 목록을 자동으로 불러와 각 화자별 TTS 엔티티가 생성됩니다.",
-        "data": {
-          "api_url": "서버 주소",
-          "api_key": "API 키",
-          "enable_entity": "TTS 활성화 엔티티",
-          "enable_state": "TTS 활성화 상태"
-        },
-        "data_description": {
-          "api_url": "Lemon TTS API 서버의 base URL (예: https://your-server.example.com)",
-          "api_key": "Bearer 인증에 사용하는 API 키",
-          "enable_entity": "TTS ON/OFF를 제어할 엔티티 ID. 비워두면 항상 재생됩니다. (예: input_boolean.tts_enabled)",
-          "enable_state": "위 엔티티의 상태값이 이 값일 때 TTS가 재생됩니다. (기본값: on)"
-        }
-      },
-      "reconfigure": {
-        "title": "Lemon TTS 재설정",
-        "description": "서버 주소, API 키, TTS 활성화 설정을 변경할 수 있습니다.",
-        "data": {
-          "api_url": "서버 주소",
-          "api_key": "API 키",
-          "enable_entity": "TTS 활성화 엔티티",
-          "enable_state": "TTS 활성화 상태"
-        },
-        "data_description": {
-          "api_url": "Lemon TTS API 서버의 base URL (예: https://your-server.example.com)",
-          "api_key": "Bearer 인증에 사용하는 API 키",
-          "enable_entity": "TTS ON/OFF를 제어할 엔티티 ID. 비워두면 항상 재생됩니다. (예: input_boolean.tts_enabled)",
-          "enable_state": "위 엔티티의 상태값이 이 값일 때 TTS가 재생됩니다. (기본값: on)"
-        }
+      "reauth_confirm": {
+        "title": "다시 로그인해 주세요",
+        "description": "Lemon 계정 연결이 끊어졌습니다. 확인을 누르면 로그인 링크와 코드가 나옵니다."
       }
     },
-    "error": {
-      "cannot_connect": "서버에 연결할 수 없습니다. 서버 주소와 API 키를 확인하세요."
+    "abort": {
+      "reauth_successful": "다시 로그인했습니다."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "TTS 켜기/끄기",
+        "description": "지정한 엔티티의 상태에 따라 모든 Lemon TTS 음성을 한 번에 켜고 끕니다.",
+        "data": {
+          "enable_entity": "기준 엔티티",
+          "enable_state": "켜짐으로 볼 상태"
+        },
+        "data_description": {
+          "enable_entity": "비워 두면 항상 재생합니다. (예: input_boolean.tts_enabled)",
+          "enable_state": "엔티티가 이 상태일 때만 재생하고, 아니면 무음을 냅니다."
+        }
+      }
     }
   }
 }
