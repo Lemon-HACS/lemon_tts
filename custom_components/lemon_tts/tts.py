@@ -12,6 +12,7 @@ from homeassistant.helpers.device_registry import DeviceEntryType, DeviceInfo
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
 from . import LemonTTSConfigEntry
+from .api import Voice
 from .const import CONF_ENABLE_ENTITY, CONF_ENABLE_STATE, DOMAIN
 
 SILENT = "silent"
@@ -43,11 +44,11 @@ class LemonTTSEntity(TextToSpeechEntity):
     _attr_supported_languages = ["ko", "ja"]
     _attr_supported_options = ["speed", "style"]
 
-    def __init__(self, entry: LemonTTSConfigEntry, voice: str) -> None:
+    def __init__(self, entry: LemonTTSConfigEntry, voice: Voice) -> None:
         self._entry = entry
-        self._voice = voice
-        self._attr_name = voice
-        self._attr_unique_id = f"{entry.entry_id}_{voice}"
+        self._voice_id = voice["id"]
+        self._attr_name = voice["name"]
+        self._attr_unique_id = f"{entry.entry_id}_{self._voice_id}"
         self._attr_device_info = DeviceInfo(
             identifiers={(DOMAIN, entry.entry_id)},
             name="Lemon TTS",
@@ -80,7 +81,7 @@ class LemonTTSEntity(TextToSpeechEntity):
         }
         try:
             audio = await self._entry.runtime_data.synthesize(
-                self._voice, message, speech_options
+                self._voice_id, message, speech_options
             )
         except (ClientError, TimeoutError) as error:
             raise HomeAssistantError(f"음성을 만들지 못했습니다: {error}") from error
